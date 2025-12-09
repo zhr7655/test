@@ -27,7 +27,21 @@ def map(f,link):
         current_old = current_old.rest 
         current_new = current_new.rest
     return ini.rest
+#快慢针
+def whether_cycle(lnk):
+    pointer1 = lnk
+    pointer2 = lnk 
+    while True:
+        pointer1 = pointer1.rest
+        if not pointer1:
+            return False
+        pointer2 = pointer2.rest.rest
+        if not pointer2:
+            return False
+        if pointer1 == pointer2:
+            return True
+test = Link(2,Link(2,Link(5,Link(9))))
 
-print_link(map(lambda x:x*2,a))
+print(whether_cycle(test))
 
         
